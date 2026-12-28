@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroBuddy — Deep Learning Study Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🧠</span>
+        <div class="brand-text">
+          <h1>NeuroBuddy</h1>
+          <p>Your neural networks &amp; deep learning study buddy</p>
+        </div>
+      </div>
+    </header>
+
+    <section id="chat" class="chat" aria-live="polite" aria-label="Chat messages">
+      <div class="msg-row bot-row">
+        <div class="avatar" aria-hidden="true">🧠</div>
+        <div class="msg bot">Hi! I'm NeuroBuddy. Ask me anything about neural networks and deep learning, and I'll break it down for you!</div>
+      </div>
+
+      <div id="suggestions" class="suggestions" aria-label="Example questions">
+        <p class="suggestions-label">Try asking:</p>
+        <div class="chips">
+          <button type="button" class="chip">What is a neural network?</button>
+          <button type="button" class="chip">How does backpropagation work?</button>
+          <button type="button" class="chip">What is overfitting and how do we prevent it?</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="composer">
+      <div id="row" class="input-row">
+        <input
+          id="input"
+          type="text"
+          placeholder="Ask about neural networks or deep learning..."
+          aria-label="Ask a question"
+          autocomplete="off"
+        >
+        <button id="send" type="button">Send</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

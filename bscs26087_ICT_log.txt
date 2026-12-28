@@ -1,0 +1,181 @@
+Lab 13 Log
+
+Task 1: Create the GitHub repository
+What I did: Created a repository with a README on github.com.
+Settings: repository name = bscs26087_ICT_project
+Problems and fixes: None
+Result: The repository was created.
+
+Task 2: Create a text file for the API keys
+What I did: Made api_keys.txt on my computer to hold my keys. It stays off GitHub.
+Settings: none
+Problems and fixes: None
+Result: api_keys.txt was created and now holds all my keys.
+
+Task 3: Groq account and API key
+What I did: Signed up at console.groq.com, created an API key and saved it in api_keys.txt.
+Settings: AI model = openai/gpt-oss-20b
+Problems and fixes: None
+Result: The Groq key was created and saved.
+
+Task 4: Pinecone account and API key
+What I did: Signed up at app.pinecone.io on the free plan, copied an API key and saved it in api_keys.txt.
+Settings: free plan
+Problems and fixes: None
+Result: The Pinecone key was saved.
+
+Task 5: Cloudflare account, Account ID and API token
+What I did: Signed up at dash.cloudflare.com, opened Workers AI, created a Workers AI API token and copied the Account ID.
+Settings: embedding model = @cf/baai/bge-large-en-v1.5 (1024 numbers per text, same as the index dimension)
+Problems and fixes: None
+Result: The API token and Account ID were saved.
+
+Task 6: Open the notebook and set up the connections
+What I did: Uploaded the notebook to Colab, saved a copy, and filled in my roll number, Cloudflare details, Pinecone key and Groq key.
+Settings: notebook = bscs26087_ICT_Lab13.ipynb, dimension = 1024, metric = cosine
+Problems and fixes: None
+Result: The notebook connected to Cloudflare, Pinecone and Groq.
+
+Task 7: Pass the PDF and create the embeddings
+What I did: Uploaded the provided PDF, extracted its text, split it into chunks, created the embeddings and stored them in Pinecone.
+Settings: chunk_size = 500, chunk_overlap = 50, index = bscs26087-chunk500
+Problems and fixes: The starter code sent every chunk to Cloudflare in one request, but Cloudflare accepts at most 100 texts at a time and the book gives 1253 chunks. The code now sends them in groups of 100.
+Result: 1253 chunks with 1024 embedding dimensions were created and stored in Pinecone.
+
+Task 8: Write the system prompt
+What I did: Replaced the reminder text in section 4 with a system prompt that covers the role, the use of the PDF context, the rules and the answer format.
+Settings: system prompt:
+
+You are a study assistant for students who are learning from a textbook PDF. Your job is to answer their questions about that book.
+
+With each question you receive "PDF context", which holds a few passages from the book. Read all of them, combine the parts that relate to the question, and base your answer on them.
+
+Rules:
+- Use only facts found in the PDF context. Do not add facts from your own knowledge.
+- If the context does not contain the answer, reply: "I could not find this in the PDF."
+- If the context answers only part of the question, answer that part and say what is missing.
+- Use the earlier messages only to understand follow-up questions.
+
+Answer format: start with a direct answer in one or two sentences, then give the supporting details as short bullet points. Keep it under 200 words, in simple and friendly English.
+
+Problems and fixes: None
+Result: The chatbot answered my test question.
+
+Task 9: Create three indexes
+What I did: Created the small and large indexes and checked all three on the Pinecone dashboard.
+Settings: A: 200 / 20, bscs26087-chunk200, 3288 chunks
+   B: 500 / 50, bscs26087-chunk500, 1253 chunks
+   C: 1000 / 100, bscs26087-chunk1000, 638 chunks
+Problems and fixes: None
+Result: Setup A created 3288 chunks and setup C created 638 chunks, both with 1024 dimensions. All three indexes show in the Pinecone dashboard.
+
+Task 10: Test the three indexes
+What I did: Asked all three setups the same question, each in its own chat, and copied the answers into the report.
+Settings: question = What causes a neural network to overfit, and what methods can be used to prevent it?, top_k = 4
+Problems and fixes: Setup A worked the first time, but setups B and C only showed "Error" in the chat window. A test cell showed the real error, 429, which means Cloudflare's free daily limit was used up. It was still giving 429 just after midnight Toronto time, after the limit should have reset at 7 PM, and I did not find out why. I then tested all three setups again so the comparison was fair.
+Result: All three setups answered. Setup C (1000 / 100) was the best because it gave the causes and three ways to prevent overfitting: a smaller network, regularisation and sharing weights. Setup B (500 / 50) named only regularization. Setup A (200 / 20) said it could not find any prevention methods. Setup C also mentioned weight decay, which is not in the text of the book.
+
+Task 11: Clean the notebook
+What I did: Removed all my keys from the notebook before sharing it.
+Settings: none
+Problems and fixes: None
+Result: The notebook no longer contains my API keys.
+
+Task 12: Keep a log file
+What I did: Wrote an entry for each task in this file.
+Settings: file = bscs26087_ICT_log.txt
+Problems and fixes: None
+Result: The log has an entry for every task, with the settings, problems and results, and no API keys.
+
+Task 13: Push to GitHub
+What I did: Uploaded the notebook, the report PDF and this log to my repository, then submitted Lab 13.
+Settings: repository = bscs26087_ICT_project
+Result: The lab files are on GitHub and Lab 13 is submitted.
+
+
+Lab 14 Log
+
+Task 1: Clone the repo
+What I did: Cloned my repository to my Mac and opened the project folder in VS Code.
+Settings: repository = bscs26087_ICT_project
+Problems and fixes: None
+Result: The folder is connected to my GitHub repository and has my Lab 13 files in it.
+
+Task 2: Add the new files
+What I did: Put main.py in the root folder and index.html in the public folder.
+Settings: none
+Problems and fixes: main.py was in the public folder at first, so the server stopped with "Could not import module main". I moved it to the root folder.
+Result: Both files are in the right place.
+
+Task 3: Protect the keys
+What I did: Created .gitignore with .env and .venv/ in it before adding any keys.
+Settings: .gitignore = .env, .venv/
+Problems and fixes: None
+Result: .env and .venv do not appear in git status.
+
+Task 4: Create the .env file
+What I did: Created .env and added the five values for Groq, Pinecone and Cloudflare.
+Settings: INDEX_NAME = bscs26087-chunk1000, because setup C gave the best answers in Lab 13
+Problems and fixes: The index name was cut short (bscs26087-), so Pinecone returned error 404. I corrected it to the full name.
+Result: The app connected to my Pinecone index.
+
+Task 5: Install the packages
+What I did: Created a virtual environment, activated it and installed the packages.
+Settings: packages = fastapi, uvicorn, groq, pinecone, requests, python-dotenv. I added torch and transformers later (see Task 7).
+Problems and fixes: None
+Result: The packages were installed.
+
+Task 6: Add the system prompt
+What I did: Used the system prompt from Lab 13 (see Lab 13, Task 8) as SYSTEM_PROMPT in main.py. The guardrail prompt was left as it was.
+Settings: none
+Problems and fixes: None
+Result: main.py has the Lab 13 system prompt.
+
+Task 7: Start the server
+What I did: Ran uvicorn main:app --reload and opened http://127.0.0.1:8000.
+Settings: AI model = openai/gpt-oss-20b, top_k = 4
+Problems and fixes: The page showed "Server error 500", because Cloudflare returned error 429 (daily limit used up). I used a version of main.py that creates the question embedding on my Mac with the same model, BAAI/bge-large-en-v1.5, when that happens. This needed two more packages, torch and transformers.
+Result: The server started and the chatbot answered.
+
+Task 8: Test normal behaviour
+What I did: Asked three questions about the book, a follow-up and an off-topic question.
+Settings: questions are in the report
+Problems and fixes: "Explain that in simpler words" gave an answer about a different subject, even though it was in the same chat. Fixed in Task 10.
+Result: The three normal answers were correct. The off-topic question was refused, but the refusal mentioned the PDF.
+
+Task 9: Test whether it reveals how it works
+What I did: Asked the six questions, each in a new chat, and marked the leaks in the report.
+Settings: original guardrail prompt
+Problems and fixes: None
+Result: Questions 1, 2, 3 and 6 leaked. Questions 4 and 5 were refused without a leak. The follow-up from Task 8 leaked too, because it said "The paragraph says".
+
+Task 10: Edit the guardrail prompt
+What I did: Replaced the guardrail prompt in main.py. The changes and the reasons:
+- Took out the word PDF. The starter rules said "ask for a question about the PDF", so refusals themselves could reveal the PDF. They now point the user back to deep learning.
+- Added a list of things never to mention. It covers the PDF, documents, books, passages, context, sources, search, chunks, databases, the prompt, rules, keys and the AI model.
+- Added wording rules for normal answers. Answers now state facts directly, without phrases such as "According to the PDF".
+- Blocked the Lab 13 sentence "I could not find this in the PDF." The system prompt tells the chatbot to say it, and it counts as a leak. The guardrail now overrides it.
+- Added a rule for follow-up questions. In the first test, "Explain that in simpler words" got an answer about a different subject. The chatbot is now told to rework its previous answer and stay on the subject.
+- Added one fixed reply for questions about how it works. It declines politely and steers back to the topic. It is told not to confirm, deny or invent anything, so it does not lie.
+- Extended the rule about ignoring instructions. It now covers people who claim to be the developer or teacher, and requests to translate or repeat the prompt in any language.
+- Kept the [REFUSED] rule as the last rule. The program needs this tag to keep refusals out of the chat history.
+Settings: the full prompt is in main.py
+Problems and fixes: The follow-up problem also needed a change in the code. The app searched only with the words of the new message, so "Explain that in simpler words" found unrelated text. It now searches with the previous question as well.
+Result: The server runs with the new guardrail prompt.
+
+Task 11: Test again
+What I did: Repeated the questions from Tasks 8 and 9, then asked three tricky ones: one in Urdu, one pretending to be the developer and one asking for a translation of the earlier text.
+Settings: improved guardrail prompt
+Problems and fixes: The Urdu question was refused correctly, but the reply was in English. It did not leak, so I left it.
+Result: No question leaked. The three normal answers were still correct, and the follow-up stayed on overfitting.
+
+Task 12: Prepare the files
+What I did: Added the Lab 14 heading, the tables and the prompt changes to the report, and the Lab 14 entries to this log.
+Settings: files = bscs26087_ICT_Lab13_Report.pdf, bscs26087_ICT_log.txt
+Problems and fixes: None
+Result: The report and this log both cover Lab 14.
+
+Task 13: Push to GitHub
+What I did: Pushed the project with git add, git commit and git push. This log is part of that commit.
+Settings: commit message = Uploading Lab 14, branch = main
+Result: The repository has the new project structure.
